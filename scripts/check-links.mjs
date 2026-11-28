@@ -140,6 +140,7 @@ for (const [pg, { html }] of pages) {
 // every page for people who had already chosen (Matt, 2026-11-28)
 for (const [pg, { html }] of pages) {
   if (html.includes('aria-label="Cookie preferences"')) P(`${pg}: the cookie banner is baked into the page HTML`);
+  if (/xmas-promo[^"]*is-shown/.test(html)) P(`${pg}: the Christmas card is baked into the page HTML, showing`);
 }
 
 // --- heading structure: one h1 per page, no skipped levels (h2 -> h4)

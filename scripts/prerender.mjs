@@ -99,6 +99,8 @@ async function renderRoute(browser, baseUrl, route) {
   await page.evaluateOnNewDocument(() => {
     try {
       localStorage.setItem("rfx-consent", "denied");
+      // Same for the floating Christmas card: closed for this "visit".
+      sessionStorage.setItem("rfx-xmas-promo-closed", "1");
     } catch {
       // no storage: the banner would show, which the build check catches
     }

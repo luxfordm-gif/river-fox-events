@@ -14,7 +14,6 @@ import FaqSection from "@/components/rfx/FaqSection";
 import { HOME_FAQS } from "@/data/homeFaqs";
 import Enquire from "@/components/rfx/Enquire";
 import Footer from "@/components/rfx/Footer";
-import ChristmasPromo from "@/components/rfx/ChristmasPromo";
 import ChristmasHero from "@/components/rfx/ChristmasHero";
 import { useFadeUp, useNavScroll } from "@/hooks/useRiverFox";
 import { findRoute } from "@/seo/routes";
@@ -80,8 +79,6 @@ const Index = () => {
         <Enquire />
       </main>
       <Footer />
-      {/* Floating Christmas garlands card, home page only. */}
-      <ChristmasPromo />
     </div>
   );
 };

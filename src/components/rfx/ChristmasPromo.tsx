@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import "@/styles/christmas.css";
 import { christmasOn } from "@/lib/announcementBar";
 import { trackEvent } from "@/lib/track";
@@ -18,7 +19,12 @@ import promoVideo from "@/assets/christmas/video/worplesdon-porch-garland-standi
 import promoPoster from "@/assets/christmas/video/worplesdon-porch-garland-poster-2x3.webp";
 
 const PAGE = "/christmas-door-garlands/";
-const DISMISS_KEY = "rfx-xmas-promo-dismissed";
+/** Closing hides the card for the rest of the visit (this browser tab). */
+const DISMISS_KEY = "rfx-xmas-promo-closed";
+/** The old "closed for good" flag, cleared so everyone sees the card again. */
+const OLD_DISMISS_KEY = "rfx-xmas-promo-dismissed";
+/** Pages the card never shows on: the Christmas pages themselves. */
+const XMAS_PAGES = ["/christmas-door-garlands", "/commercial-christmas-decorations"];
 const DESKTOP = "(min-width: 768px)";
 
 /** Which version a visitor saw, for the promo_* events: the video card or the phone photo bar. */
@@ -38,26 +44,37 @@ const DECK = [imgGeorgian, imgPilates, imgNavy, imgReigate];
  * small deck of doorway photos that shuffles, on deep pine green with a lit
  * spruce branch on the right edge.
  *
- * Shows about a second after load, once the cookie banner (which uses the
- * same corner) has been answered. Closing it is remembered. Never shows
- * on the Christmas page itself, nor while the home Christmas video hero is
- * on screen (Matt, 2026-11-10). Uses the Christmas edition's colours by
+ * On every page except the two Christmas pages (Matt, 2026-11-28; it was
+ * home only). Shows about a second after the first page loads, once the
+ * cookie banner (which uses the same corner) has been answered, then stays
+ * as you move between pages. Closing it hides it for the rest of the visit
+ * (sessionStorage), not for good (Matt, 2026-11-28). Not while the home
+ * Christmas video hero is on screen (Matt, 2026-11-10). Uses the Christmas edition's colours by
  * carrying the .rfx-xmas class.
  */
 const ChristmasPromo = () => {
-  const [show, setShow] = useState(false);
+  const { pathname } = useLocation();
+  const onXmasPage = XMAS_PAGES.some((p) => pathname.startsWith(p));
+  const [ready, setReady] = useState(false);
+  const [closed, setClosed] = useState(true);
+  const [heroInView, setHeroInView] = useState(false);
   const [front, setFront] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const show = ready && !closed && !onXmasPage && !heroInView;
 
+  // Once per visit: has it been closed in this tab? Then appear about a
+  // second after load, or, if the cookie banner (same corner) is still
+  // waiting for an answer, as soon as it has been answered.
   useEffect(() => {
     // Gone with the rest of the Christmas campaign (3 January 2027).
     if (!christmasOn()) return;
-    if (window.location.pathname.startsWith("/christmas-door-garlands")) return;
     try {
-      if (localStorage.getItem(DISMISS_KEY)) return;
+      localStorage.removeItem(OLD_DISMISS_KEY);
+      if (sessionStorage.getItem(DISMISS_KEY)) return;
     } catch {
       /* storage blocked: still fine to show */
     }
+    setClosed(false);
     const consentAnswered = () => {
       try {
         const c = localStorage.getItem("rfx-consent");
@@ -66,39 +83,44 @@ const ChristmasPromo = () => {
         return true;
       }
     };
-    // Appear about a second after load. If the cookie banner (same corner)
-    // is still waiting for an answer, check again until it's been answered.
     let t = 0;
-    // While the home page's Christmas video hero is on screen the card would
-    // only repeat it, so it waits until the hero has scrolled away.
-    const hero = document.getElementById("christmas-hero");
-    let heroInView = !!hero;
-    let ready = false;
-    const update = () => setShow(ready && !heroInView);
-    const io = hero
-      ? new IntersectionObserver(([e]) => {
-          heroInView = e.isIntersecting;
-          update();
-        })
-      : null;
-    if (hero && io) io.observe(hero);
     const tryShow = () => {
-      if (consentAnswered()) {
-        ready = true;
-        update();
-      } else t = window.setTimeout(tryShow, 600);
+      if (consentAnswered()) setReady(true);
+      else t = window.setTimeout(tryShow, 600);
     };
     t = window.setTimeout(tryShow, 1100);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // While the home page's Christmas video hero is on screen the card would
+  // only repeat it, so it waits until the hero has scrolled away. Looked up
+  // on every page change, since the card stays mounted across pages.
+  useEffect(() => {
+    setHeroInView(false);
+    let io: IntersectionObserver | null = null;
+    let raf = 0;
+    const watch = (tries: number) => {
+      const hero = document.getElementById("christmas-hero");
+      if (hero) {
+        setHeroInView(true);
+        io = new IntersectionObserver(([e]) => setHeroInView(e.isIntersecting));
+        io.observe(hero);
+      } else if (tries > 0 && pathname === "/") {
+        // the home page's code may still be arriving
+        raf = window.requestAnimationFrame(() => watch(tries - 1));
+      }
+    };
+    watch(120);
     return () => {
-      window.clearTimeout(t);
+      window.cancelAnimationFrame(raf);
       io?.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   // Counted once per page view, so clicks can be read against views.
   useEffect(() => {
     if (show) trackEvent("promo_view", { location: "promo", variant: variant() });
-  }, [show]);
+  }, [show, pathname]);
 
   // The video only downloads and plays once the card is on screen, and stays
   // on its poster (the finished door) with reduced motion.
@@ -131,9 +153,9 @@ const ChristmasPromo = () => {
 
   const dismiss = () => {
     trackEvent("promo_close", { location: "promo", variant: variant() });
-    setShow(false);
+    setClosed(true);
     try {
-      localStorage.setItem(DISMISS_KEY, "1");
+      sessionStorage.setItem(DISMISS_KEY, "1");
     } catch {
       /* not remembered, that's all */
     }

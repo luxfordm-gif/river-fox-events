@@ -33,8 +33,8 @@
  *                     data-show-more), with section
  *   tile_swipe        first swipe of a service tile row on a phone (sent once
  *                     per row by ServicesCards), with section
- *   promo_view, promo_click, promo_close  the floating Christmas card on the
- *                     home page (sent by ChristmasPromo itself): shown, tapped
+ *   promo_view, promo_click, promo_close  the floating Christmas card (every
+ *                     page but the Christmas ones; sent by ChristmasPromo): shown, tapped
  *                     through to the Christmas page, closed. Each carries
  *                     variant: "video_card" (desktop) or "photo_bar" (phones)
  *                     (Matt, 2026-11-24)
