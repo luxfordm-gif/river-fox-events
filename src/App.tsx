@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, matchRoutes } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import CookieBanner from "@/components/rfx/CookieBanner";
+import ChristmasPromo from "@/components/rfx/ChristmasPromo";
 import AnnouncementBar from "@/components/rfx/AnnouncementBar";
 import { TOWNS } from "./data/locations/towns";
 import { lazyPage } from "./lib/lazyPage";
@@ -113,6 +114,8 @@ const AppShell = () => {
           ))}
         </Routes>
       </Suspense>
+      {/* Floating Christmas garlands card: every page but the Christmas ones. */}
+      <ChristmasPromo />
     </BrowserRouter>
   );
 };

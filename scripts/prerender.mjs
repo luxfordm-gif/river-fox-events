@@ -92,6 +92,20 @@ async function renderRoute(browser, baseUrl, route) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 800 });
 
+  // Answer the cookie question for this snapshot browser, so the banner is
+  // never saved into the page HTML. Without this, every page opened with the
+  // banner showing and it vanished a moment later for people who had already
+  // chosen. Visitors who haven't chosen still get it once the page starts.
+  await page.evaluateOnNewDocument(() => {
+    try {
+      localStorage.setItem("rfx-consent", "denied");
+      // Same for the floating Christmas card: closed for this "visit".
+      sessionStorage.setItem("rfx-xmas-promo-closed", "1");
+    } catch {
+      // no storage: the banner would show, which the build check catches
+    }
+  });
+
   const url = baseUrl + (route.path === "/" ? "/" : route.path);
   await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
 
