@@ -136,6 +136,12 @@ for (const [pg, { html }] of pages) {
   else if (g >= 0 && t > g) P(`${pg}: <title> comes after the Google tag`);
 }
 
+// --- the cookie banner must not be saved into page HTML: it flashed up on
+// every page for people who had already chosen (Matt, 2026-11-28)
+for (const [pg, { html }] of pages) {
+  if (html.includes('aria-label="Cookie preferences"')) P(`${pg}: the cookie banner is baked into the page HTML`);
+}
+
 // --- heading structure: one h1 per page, no skipped levels (h2 -> h4)
 for (const [pg, { html, noindex }] of pages) {
   if (/brand-book/.test(pg)) continue;
