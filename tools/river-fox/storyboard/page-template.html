@@ -8,9 +8,13 @@
    src/test/storyboard-template.test.ts fails if one drifts. Light only, like the site.
    It goes one step at a time: a sticky step bar built from the <section class="step"> elements
    (data-label is the name in the bar), Back and Next, the phone's back button going back a step.
-   Step kinds, each marked KIND in the page: storyboard, watch (the draft plays, "Note at 0:06"),
+   Step kinds, each marked KIND in the page: storyboard (a to-scale timeline he can drag along to see
+   any frame, with bars for how much is changing; make its files with scrub.py beside this template),
+   watch (the draft plays, "Note at 0:06"),
    look (live preview with switches), choose (picture options), check (finished pieces and what I
    changed), grid (this job's covers, and a button to her Instagram grid preview), send (always last). Every step gets "Anything to change here?" with a microphone.
+   Any step with data-guides gets a "Crop guides" switch, off by default: dashed lines on every 9:16
+   picture in it showing where Instagram's grid (3:4) and a square crop cut. Use it on cover steps.
    Answers save as he goes to the page's store (answers/<step id>): publish with
    capabilities {db:{}, dictation:{}} and read them with ArtifactData list on "answers".
    Change only the JOB block of the script; the ENGINE is the same on every page.
@@ -40,8 +44,8 @@
   --gap-stack:16px; --gap-field:12px; --gap-photos:12px; --card-pad:40px; --gutter:56px;
   --btn-pad-y:14px; --btn-pad-x:22px; --btn-gap:12px;
   --motion-quick:250ms; --motion-base:400ms; --ease-soft:cubic-bezier(.2,.7,.2,1);
-  /* storyboard-only: the two days on the timeline */
-  --day1:var(--accent); --day2:var(--background-blush);
+  /* storyboard-only: the two days on the timeline, the scrubber's pop-up, the square crop guide */
+  --day1:var(--accent); --day2:var(--background-blush); --pop-w:180px; --guide-sq:42 95% 62%;
 }
 @media (max-width:767px){:root{
   --lh-h1:1.1; --lh-h2:1.1; --radius-large:12px; --sb-section-gap:64px; --gap-heading-content:32px;
@@ -106,6 +110,40 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"+";font:400 20px/1 var(--font-sans);width:14px;transition:transform var(--motion-quick) var(--ease-soft)}
 details[open] summary::before{transform:rotate(45deg)}
 details[open] summary{margin-bottom:28px}
+
+/* scrubber: drag or hover the timeline to see any frame; bars show how much is changing */
+.scrub{position:relative;display:flex;flex-direction:column;gap:6px;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;border-radius:var(--radius-small)}
+.scrub:focus-visible{outline:2px solid hsl(var(--accent-dark));outline-offset:4px}
+.act{position:relative;isolation:isolate;display:flex;align-items:flex-end;gap:1px;height:48px}
+.act i{flex:1;min-width:0;background:hsl(var(--text-primary) / .22);border-radius:2px 2px 0 0;transition:background var(--motion-quick) var(--ease-soft)}
+.act i.on{background:hsl(var(--text-primary))}
+.act .qs{position:absolute;top:0;bottom:0;background:hsl(var(--accent) / .45);border-radius:var(--radius-small);z-index:-1} /* a quiet stretch */
+.head{position:absolute;top:-4px;bottom:-4px;left:0;width:2px;margin-left:-1px;background:hsl(var(--text-primary));opacity:0;pointer-events:none;transition:opacity var(--motion-quick) var(--ease-soft);z-index:3}
+.pop{position:absolute;bottom:calc(100% + 10px);left:0;width:var(--pop-w);transform:translateX(var(--pop-x,-50%)) translateY(6px) scale(.96);transform-origin:50% 100%;opacity:0;
+  transition:opacity var(--motion-quick) var(--ease-soft),transform var(--motion-quick) var(--ease-soft);display:flex;flex-direction:column;gap:6px;align-items:center}
+.pf{width:100%;aspect-ratio:9/16;border-radius:var(--radius-large);background-color:hsl(var(--background));background-repeat:no-repeat;box-shadow:0 8px 28px hsl(var(--text-primary) / .18),0 0 0 1px hsl(var(--text-primary) / .08)}
+.pt{font:var(--fw-medium) var(--fs-overline)/1 var(--font-mono);letter-spacing:.06em;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:var(--radius-small);background:hsl(var(--text-primary));color:hsl(var(--background-light));white-space:nowrap}
+.scrub.below .pop{bottom:auto;top:calc(100% + 10px);flex-direction:column-reverse;transform-origin:50% 0}
+.scrub.live{z-index:6} /* above the sticky step bar while a frame is showing */
+.scrub.live .head{opacity:1}
+.scrub.live .pop{opacity:1;transform:translateX(var(--pop-x,-50%)) translateY(0) scale(1)}
+@media (max-width:767px){:root{--pop-w:136px}}
+.scrub-help{margin-top:-12px}
+.mouse-only{display:none}
+@media (hover:hover) and (pointer:fine){.mouse-only{display:inline}}
+.scrub-stamp{margin-top:8px}
+
+/* crop guides on covers: where Instagram's grid (3:4, centred) and a square crop cut a 9:16 cover */
+.guide-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:var(--fs-meta);color:hsl(var(--text-primary))}
+.guide-switch{display:inline-flex;align-items:center;gap:8px;font:var(--fw-medium) var(--fs-label)/var(--lh-label) var(--font-sans);cursor:pointer}
+.guide-switch input{width:18px;height:18px;margin:0;accent-color:hsl(var(--text-primary))}
+.guide-key{display:inline-flex;align-items:center;gap:8px}
+.guide-key i{display:inline-block;width:22px;border-top:2px dashed}
+.k-grid{color:hsl(var(--text-primary))} .k-sq{color:hsl(var(--guide-sq))}
+.ph .guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity var(--motion-quick) var(--ease-soft)}
+.guides line{stroke-width:2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.g-grid{stroke:#fff} .g-sq{stroke:hsl(var(--guide-sq))}
+.guides-off .guides{opacity:0}
 
 /* questions: one white card each, as the site's tile cards */
 .q{background:hsl(var(--tile-card-fill));border:1px solid hsl(var(--hair));box-shadow:var(--shadow-rest);border-radius:var(--radius-large);padding:var(--card-pad);display:flex;flex-direction:column;gap:28px}
@@ -251,28 +289,38 @@ a.btn{text-decoration:none;align-self:flex-start}
   <span class="overline">Christmas at home · Instagram Story</span>
   <h1>Finally, <em>my turn.</em></h1>
   <p class="lede">The storyboard, the draft to watch, then three choices. Your answers save as you go.</p>
-  <p class="meta"><span>Draft 2</span><span>22.5s</span><span>On the Mac, not in Drive yet</span></p>
+  <p class="meta"><span>Draft 3</span><span>19.7s</span><span>On the Mac, not in Drive yet</span></p>
 </header>
 <nav class="stepper" aria-label="Steps" hidden><ol class="wrap"></ol></nav>
 <main class="wrap" data-job="Christmas at home Story">
 
-<!-- KIND: storyboard. Frames on a to-scale timeline; the storyboard not chosen folded away. -->
-<section class="step" id="storyboard" data-label="Storyboard">
-  <div class="sb-head"><h2>A · <em>Build first</em></h2><span class="tag">22.5s</span></div>
-  <div class="tl" aria-label="Timeline, 22.5 seconds">
-    <div class="bar"><div class="seg d1" style="flex:9.67">Day 1 · 1.5× speed</div><div class="seg d2" style="flex:12.85">Day 2 · 2× speed</div></div>
-    <div class="marks"><span class="mark" style="left:1.8%;width:18.2%"><i>Hook 0.4–4.5s</i></span><span class="mark r" style="left:86.7%;width:13.3%"><i>Closing words 19.5–22.5s</i></span></div>
-    <div class="scale"><span>0s</span><span>Cut 9.7s</span><span>22.5s</span></div>
+<!-- KIND: storyboard. Frames on a to-scale timeline; the storyboard not chosen folded away.
+     The scrubber: run tools/river-fox/storyboard/scrub.py on the clean cut (no words) with the cut
+     times, publish img/scrub.jpg and img/scrub.json, name each shot in data-shots, and set the bar's
+     flex values, the marks and the scale to the cut's real seconds. Without those files the timeline
+     still shows; only the drag and the bars are missing. -->
+<section class="step" id="storyboard" data-label="Storyboard" data-hint="Day 2 still feels slow, cut more.">
+  <div class="sb-head"><h2>A · <em>Build first</em></h2><span class="tag">19.7s</span></div>
+  <p class="note scrub-help">Drag along the timeline to see any moment<span class="mouse-only"> (or hover)</span>. The bars under it show how much is changing: tall is busy, and the pink bands mark the quiet stretches.</p>
+  <div class="tl" aria-label="Timeline, 19.7 seconds">
+    <div class="scrub" data-scrub="img/scrub" data-shots="Day 1|Day 2" tabindex="0" role="slider" aria-label="Timeline: drag to see any moment" aria-valuemin="0" aria-valuemax="19.7" aria-valuenow="0">
+      <div class="bar"><div class="seg d1" style="flex:9.67">Day 1 · 1.5× speed</div><div class="seg d2" style="flex:10">Day 2 · 2× speed</div></div>
+      <div class="act" aria-hidden="true"></div>
+      <div class="head" aria-hidden="true"><div class="pop"><div class="pf"></div><span class="pt"></span></div></div>
+    </div>
+    <div class="marks"><span class="mark" style="left:2%;width:20.8%"><i>Hook 0.4–4.5s</i></span><span class="mark r" style="left:84.7%;width:15.3%"><i>Closing words 16.7–19.7s</i></span></div>
+    <div class="scale"><span>0s</span><span>Cut 9.7s</span><span>19.7s</span></div>
+    <button type="button" class="btn ghost stamp scrub-stamp" hidden></button>
   </div>
   <div class="frames">
     <figure><div class="ph"><img src="img/A/00.jpg" alt="Day 1 first frame"><span class="t">0.0s</span></div><figcaption><b>Opens on Day 1.</b></figcaption></figure>
     <figure><div class="ph"><img src="img/A/01.jpg" alt="The hook over the build"><span class="t">1.5s</span></div><figcaption><b>Hook on.</b> Its look is step 3.</figcaption></figure>
     <figure><div class="ph"><img src="img/A/02.jpg" alt="Laura on the ladder"><span class="t">4.8s</span></div><figcaption>The left side fills out.</figcaption></figure>
     <figure><div class="ph"><img src="img/A/04.jpg" alt="Dusk, lights on"><span class="t">9.6s</span></div><figcaption>Day 1 ends at dusk, lights on.</figcaption></figure>
-    <figure><div class="ph"><img src="img/A/05.jpg" alt="Next morning"><span class="t">9.7s</span><span class="cut">Cut</span></div><figcaption><b>Cut to Day 2,</b> the next morning.</figcaption></figure>
-    <figure><div class="ph"><img src="img/A/06.jpg" alt="The garland thickens"><span class="t">16.1s</span></div><figcaption>The garland thickens.</figcaption></figure>
-    <figure><div class="ph"><img src="img/A/08.jpg" alt="Closing words over the garland"><span class="t">20.0s</span></div><figcaption><b>Closing words,</b> last 3s. Step 4.</figcaption></figure>
-    <figure><div class="ph"><img src="img/A/09.jpg" alt="Last frame, full garland"><span class="t">22.5s</span></div><figcaption>Ends on the full garland.</figcaption></figure>
+    <figure><div class="ph"><img src="img/A/d3-9_7.jpg" alt="Next morning, Laura picks up the foliage"><span class="t">9.7s</span><span class="cut">Cut</span></div><figcaption><b>Cut to Day 2,</b> straight to the door. The foliage cutting is gone.</figcaption></figure>
+    <figure><div class="ph"><img src="img/A/d3-13_6.jpg" alt="The garland thickens"><span class="t">13.6s</span></div><figcaption>The garland thickens.</figcaption></figure>
+    <figure><div class="ph"><img src="img/A/d3-17_2.jpg" alt="Closing words over the garland"><span class="t">17.2s</span></div><figcaption><b>Closing words,</b> last 3s. Step 4.</figcaption></figure>
+    <figure><div class="ph"><img src="img/A/d3-19_6.jpg" alt="Last frame, full garland"><span class="t">19.7s</span></div><figcaption>Ends on the full garland.</figcaption></figure>
   </div>
   <details>
     <summary>Storyboard B, hook first (not chosen)</summary>
@@ -334,7 +382,7 @@ a.btn{text-decoration:none;align-self:flex-start}
   </div>
 </section>
 
-<section class="step" id="cover" data-label="Cover">
+<section class="step" id="cover" data-label="Cover" data-guides>
   <div class="q">
     <div class="qh"><span class="n">Step</span><h3>Which <em>cover,</em> for the Reel later?</h3><p class="note">A Story has no cover. This is for the full Reel: a daylight and a dusk version, as the pack asks.</p></div>
     <div class="opts wide" data-q="Reel cover">
@@ -421,6 +469,76 @@ steps.forEach(st=>{
       ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,'\n'):'')+fmt(v.currentTime)+' ';ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);save(st);});
     box.before(b);
   }
+});
+
+/* Scrubber: a [data-scrub="img/name"] block loads name.jpg (one small frame every step, cols across)
+   and name.json ({frames, step, duration, cols, cuts, quiet, change}). Drag, hover or use the arrow keys
+   to see any frame; bars show how much is changing, pink bands mark quiet stretches. data-shots="Day 1|Day 2"
+   names each shot in the time label. After a look, "Note at 14.2s" stamps that moment into the step's notes. */
+$$('[data-scrub]').forEach(el=>{
+  const st=el.closest('.step'), act=el.querySelector('.act'), head=el.querySelector('.head'), pop=el.querySelector('.pop'),
+    pf=el.querySelector('.pf'), pt=el.querySelector('.pt'), stamp=st.querySelector('.scrub-stamp'), shots=(el.dataset.shots||'').split('|');
+  const help=st.querySelector('.scrub-help');
+  let D=null, bars=[], cur=-1, hideT=0, t=0;
+  fetch(el.dataset.scrub+'.json').then(r=>r.json()).then(d=>{
+    D=d; D.rows=Math.ceil(d.frames/d.cols);
+    pf.style.backgroundImage='url('+el.dataset.scrub+'.jpg)';
+    pf.style.backgroundSize=(d.cols*100)+'% '+(D.rows*100)+'%';
+    act.innerHTML=d.change.map(v=>'<i style="height:'+(8+v*70).toFixed(1)+'%"></i>').join('')+
+      (d.quiet||[]).map(([a,b])=>'<span class="qs" style="left:'+(a/d.duration*100).toFixed(2)+'%;width:'+((b-a)/d.duration*100).toFixed(2)+'%"></span>').join('');
+    bars=$$('i',act);
+  }).catch(()=>{if(help) help.hidden=true;});
+  function show(x){
+    if(!D) return; x=Math.max(0,Math.min(1,x));
+    const i=Math.min(D.frames-1,Math.round(x*D.duration/D.step)), w=el.clientWidth, px=x*w, pw=pop.offsetWidth;
+    t=i*D.step; head.style.left=(x*100)+'%';
+    if(!el.classList.contains('live')) el.classList.toggle('below',el.getBoundingClientRect().top<pop.offsetHeight+16);
+    pop.style.setProperty('--pop-x',(Math.max(0,Math.min(px-pw/2,w-pw))-px)+'px');
+    if(i!==cur){
+      const c=i%D.cols, r=Math.floor(i/D.cols);
+      pf.style.backgroundPosition=(c/(D.cols-1)*100)+'% '+(D.rows>1?r/(D.rows-1)*100:0)+'%';
+      if(bars[cur]) bars[cur].classList.remove('on'); if(bars[i]) bars[i].classList.add('on'); cur=i;
+    }
+    const shot=shots[(D.cuts||[]).filter(c=>t>=c).length]||'';
+    pt.textContent=t.toFixed(1)+'s'+(shot?' · '+shot:'');
+    el.setAttribute('aria-valuenow',t.toFixed(1)); el.setAttribute('aria-valuetext',pt.textContent);
+    clearTimeout(hideT); el.classList.add('live');
+  }
+  function end(delay){
+    clearTimeout(hideT); hideT=setTimeout(()=>el.classList.remove('live'),delay);
+    if(stamp&&cur>=0){stamp.hidden=false; stamp.textContent='Note at '+t.toFixed(1)+'s';}
+  }
+  const fx=e=>(e.clientX-el.getBoundingClientRect().left)/el.clientWidth;
+  el.addEventListener('pointerdown',e=>show(fx(e)));
+  el.addEventListener('pointermove',e=>show(fx(e)));
+  el.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse') end(1600);});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse') end(120);});
+  el.addEventListener('pointercancel',()=>end(0));
+  el.addEventListener('keydown',e=>{
+    if(!D||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return; e.preventDefault();
+    const n=e.key==='Home'?0:e.key==='End'?D.duration:Math.max(0,Math.min(D.duration,t+(e.key==='ArrowRight'?D.step:-D.step)));
+    show(n/D.duration); end(1600);
+  });
+  if(stamp) stamp.addEventListener('click',()=>{
+    const ta=st.querySelector('.feedback textarea'); if(!ta) return;
+    ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,'\n'):'')+t.toFixed(1)+'s ';
+    ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); save(st);
+  });
+});
+
+/* Crop guides: a step with data-guides gets a switch (off by default, and not an answer) and dashed
+   lines on every 9:16 picture in it: white where Instagram's grid cuts (3:4, centred), yellow a square. */
+$$('.step[data-guides]').forEach((st,k)=>{
+  const LINES='<svg class="guides" viewBox="0 0 90 160" preserveAspectRatio="none" aria-hidden="true">'+
+    '<line class="g-grid" x1="0" y1="20" x2="90" y2="20"/><line class="g-grid" x1="0" y1="140" x2="90" y2="140"/>'+
+    '<line class="g-sq" x1="0" y1="35" x2="90" y2="35"/><line class="g-sq" x1="0" y1="125" x2="90" y2="125"/></svg>';
+  $$('.ph',st).forEach(ph=>ph.insertAdjacentHTML('beforeend',LINES));
+  const row=document.createElement('div'); row.className='guide-row';
+  row.innerHTML='<label class="guide-switch"><input type="checkbox" id="guides-'+k+'"> Crop guides</label>'+
+    '<span class="guide-key"><i class="k-grid"></i>Instagram grid (3:4)</span><span class="guide-key"><i class="k-sq"></i>Square</span>';
+  (st.querySelector('.qh')||st.firstElementChild).after(row);
+  st.classList.add('guides-off');
+  row.querySelector('input').addEventListener('change',e=>{e.stopPropagation(); st.classList.toggle('guides-off',!e.target.checked);});
 });
 
 function answers(st){
