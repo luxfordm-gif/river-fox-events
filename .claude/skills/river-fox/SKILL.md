@@ -20,7 +20,7 @@ This front page holds the build steps: what to ask, which tool to run, how to cu
 | Look of social and print | The Brand Pack canvas ("River Fox Brand Pack" artifact, `https://claude.ai/artifact/RyuZawfyZziQPy6xGJ5hhF`), always read live. It is also the brand book; there is no PDF |
 | Voice (every channel) | `docs/voice.md` in this repo, the only place the voice rules are written |
 | The values the tools draw with | `tools/river-fox/brand-pack.json`, one file, each group labelled with what it is about |
-| Project state | Drive > My Drive > Claude Brain > `river-fox.md` ("update the brain" means that file only) |
+| Project state | Drive > My Drive > Claude Brain > the `river-fox` Google Doc, edited with the Google Docs connector ("update the brain" means that Doc only) |
 | How this works, in plain words | Drive > `_System` > README |
 | Hashtags | The sheet "River Fox Events - Hashtag bank and post log", in the Drive folder Brand > Brand book |
 

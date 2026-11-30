@@ -4,9 +4,9 @@ Site for **Laura** at River Fox Events (luxury event styling, Surrey). Live at `
 
 ## Start here: the Claude Brain (Matt, 2026-11-23)
 
-At the start of a session read **`river-fox.md`** in Google Drive > My Drive > Claude Brain (the project's current state: workstreams, decisions, open items). On Matt's Mac the folder is `~/Library/CloudStorage/GoogleDrive-luxfordm@gmail.com/My Drive/Claude Brain/`. Everything in its `_Archive` is frozen: never edit it.
+At the start of a session read the Google Doc **`river-fox`** in Google Drive > My Drive > Claude Brain (the project's current state: workstreams, decisions, open items), with the Google Docs connector (document id `1CtoU8sOPhSnayzyZW9o2bg8Lp-yWfFkBxtSsR_epH0g`). It became a Google Doc on 2026-11-30 so any session, on the phone or in the cloud, can edit it without the Mac; the old `river-fox.md` is in `_Archive`. Everything in `_Archive` is frozen: never edit it.
 
-**"Update the brain" means update `river-fox.md` only**, and only the sections that changed. Never create a wrap-up, status or handover file for this project, and never a second brain file (no `brand-rules.md`).
+**"Update the brain" means update the `river-fox` Google Doc only**, with the Google Docs connector (edit it in place, never re-create it), and only the sections that changed. Never create a wrap-up, status or handover file for this project, and never a second brain file (no `brand-rules.md`).
 
 ## Where the brand rules live (Matt, 2026-11-24)
 
