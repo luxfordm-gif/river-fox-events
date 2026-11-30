@@ -601,8 +601,8 @@ const ChristmasDoorways = ({ variant = "home" }: { variant?: Variant }) => {
     const form = e.currentTarget;
     setSubmitting(true);
     try {
-      // Multipart, because the door photo travels with it. Netlify Forms
-      // accepts a FormData body as-is; the browser sets the boundary header.
+      // Netlify Forms accepts a FormData body as-is; the browser sets the
+      // boundary header.
       const data = new FormData(form);
       data.set("page", window.location.pathname);
       const res = await fetch("/", { method: "POST", body: data });
@@ -948,8 +948,8 @@ const ChristmasDoorways = ({ variant = "home" }: { variant?: Variant }) => {
                 </p>
                 <p className="t-lead measure-lead text-to-text text-ink-faint">
                   {biz
-                    ? "Send a photo of your entrance and your postcode, and I'll come back with ideas and a quote. Prefer to talk? Call me on "
-                    : "Send a photo of your door and your postcode, and I'll come back with ideas and a quote. Prefer to talk? Call me on "}
+                    ? "Tell me your postcode and a little about your entrance, and I'll come back with ideas and a quote. Prefer to talk? Call me on "
+                    : "Tell me your postcode and a little about your door, and I'll come back with ideas and a quote. Prefer to talk? Call me on "}
                   <a href="tel:+447872114191" className="whitespace-nowrap text-link text-on-deep">
                     07872&nbsp;114191
                   </a>{" "}
@@ -1037,17 +1037,10 @@ const ChristmasDoorways = ({ variant = "home" }: { variant?: Variant }) => {
                     the defaults reach the same Netlify inbox as before. */}
                 <div id="xmas-more-details" hidden={!moreOpen}>
                 <div className="form-grid form-more">
-                  <label className="form-row full">
-                    <span className="lbl">{biz ? "Photo of your entrance" : "Photo of your door"}</span>
-                    <input type="file" name="door-photo" accept="image/*" />
-                  </label>
-                  <label className="form-row">
-                    <span className="lbl">Home or business</span>
-                    <select name="property" defaultValue={biz ? "Business" : "Home"}>
-                      <option>Home</option>
-                      <option>Business</option>
-                    </select>
-                  </label>
+                  {/* No photo upload or home/business choice, to keep the form
+                      short (Matt, 2026-11-30): photos come by WhatsApp or email,
+                      and the page says which it is (tracking reads "property"). */}
+                  <input type="hidden" name="property" value={biz ? "Business" : "Home"} />
                   <label className="form-row">
                     <span className="lbl">Garland</span>
                     <select name="garland" defaultValue="Not sure yet">
@@ -1056,7 +1049,7 @@ const ChristmasDoorways = ({ variant = "home" }: { variant?: Variant }) => {
                       <option>Not sure yet</option>
                     </select>
                   </label>
-                  <label className="form-row full">
+                  <label className="form-row">
                     <span className="lbl">Install</span>
                     <select name="install" defaultValue="Flexible">
                       <option>Early November</option>

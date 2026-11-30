@@ -497,6 +497,10 @@
        padding stops the fixed nav covering the top of the section. */
     scroll-behavior: auto;
     scroll-padding-top: var(--nav-height);   /* jumps to #sections land just under the nav, at every width */
+    /* With this on html too, body's clip below clips the page itself; on its
+       own, browsers hand body's value to the window and nothing is clipped,
+       so the garland form's snow let phones scroll sideways (Matt, 2026-11-30). */
+    overflow-x: clip;
   }
   body {
     @apply text-foreground antialiased;
