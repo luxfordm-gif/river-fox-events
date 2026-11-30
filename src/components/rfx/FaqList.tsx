@@ -9,7 +9,7 @@ type FaqListProps = {
 };
 
 /**
- * Numbered FAQ list, one answer open at a time.
+ * Numbered FAQ list, one answer open at a time (numbers hidden on phones).
  *
  * Answers open and close with a CSS grid-row transition (0fr to 1fr), so the
  * row grows to its natural height without anyone measuring it first, and it
@@ -45,8 +45,9 @@ const FaqList = ({ items, defaultOpen = null }: FaqListProps) => {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="faq-rf-trigger flex flex-1 items-center py-7 max-md:py-5 data-[state=open]:pb-[10px]"
               >
-                <span className="grid grid-cols-[42px_1fr_40px] items-baseline inline-gap w-full text-left max-md:grid-cols-[22px_1fr_32px] max-md:gap-3.5">
-                  <span className="t-overline text-ink-soft">
+                <span className="grid grid-cols-[42px_1fr_40px] items-baseline inline-gap w-full text-left max-md:grid-cols-[1fr_32px] max-md:gap-3.5">
+                  {/* No number on phones: it took width from the question and made it wrap (Matt, 2026-11-30). */}
+                  <span className="t-overline text-ink-soft max-md:hidden">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="t-h5 text-ink">
@@ -67,8 +68,8 @@ const FaqList = ({ items, defaultOpen = null }: FaqListProps) => {
               className="faq-rf-panel"
             >
               <div className="faq-rf-panel__inner">
-                <div className="grid grid-cols-[42px_1fr_40px] inline-gap max-md:grid-cols-[22px_1fr_32px] max-md:gap-3.5">
-                  <p className="col-start-2 t-body text-ink-soft measure-reading pt-2 pb-6">
+                <div className="grid grid-cols-[42px_1fr_40px] inline-gap max-md:grid-cols-[1fr_32px] max-md:gap-3.5">
+                  <p className="col-start-2 max-md:col-start-1 t-body text-ink-soft measure-reading pt-2 pb-6">
                     {it.aNode ?? it.a}
                   </p>
                 </div>

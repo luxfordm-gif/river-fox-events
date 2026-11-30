@@ -692,7 +692,7 @@ const ChristmasDoorways = ({ variant = "home" }: { variant?: Variant }) => {
             </div>
           </div>
           <div className="md:hidden">
-            <ScrollStrip images={[...fan]} />
+            <ScrollStrip images={[...fan]} flushBottom />
             {/* Phones: the trust line sits under the photos so the photos
                 come up the screen (Matt, 2026-11-19). */}
             <div className="container-rfx text-center text-to-action">

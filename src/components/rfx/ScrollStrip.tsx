@@ -34,9 +34,13 @@ type ScrollStripProps = {
    *  location page passes its 3 heroFan images so the scroll-driven
    *  strip stays in sync with the desktop fan). */
   images?: ScrollStripImage[];
+  /** Drops the strip's bottom padding, for when a line of text follows
+   *  straight after (the Christmas pages' trust line), so that text keeps
+   *  its own gap above it instead of gap plus padding (Matt, 2026-11-30). */
+  flushBottom?: boolean;
 };
 
-const ScrollStrip = ({ images }: ScrollStripProps = {}) => {
+const ScrollStrip = ({ images, flushBottom = false }: ScrollStripProps = {}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const visibleRef = useRef(false);
@@ -130,7 +134,7 @@ const ScrollStrip = ({ images }: ScrollStripProps = {}) => {
     <section
       ref={sectionRef}
       aria-label="River Fox Events imagery"
-      className="lg:hidden overflow-hidden py-[20px]"
+      className={`lg:hidden overflow-hidden py-[20px]${flushBottom ? " !pb-0" : ""}`}
     >
       <div
         ref={trackRef}

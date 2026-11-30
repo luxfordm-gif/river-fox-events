@@ -213,7 +213,7 @@ const Nav = ({ enquireHref = ENQUIRE_HREF }: { enquireHref?: string } = {}) => {
                 key={l.label}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`t-h4 text-ink no-underline ${
+                className={`t-h5 text-ink no-underline ${
                   "seasonal" in l
                     ? `nav-sheet__seasonal border-hair ${l.href === SEASONAL.href ? "border-t" : "border-b"}`
                     : ""
