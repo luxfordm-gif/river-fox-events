@@ -147,8 +147,9 @@
       <input type="text" name="bot-field" />
     </form>
 
-    <!-- Static form for the /christmas-door-garlands booking form. Multipart
-         because it carries a photo of the door. -->
+    <!-- Static form for the /christmas-door-garlands booking form. Still
+         multipart, as the page sends it that way (the photo upload went on
+         2026-11-30). -->
     <form name="christmas-doorway" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
       <input type="text" name="name" />
       <input type="email" name="email" />
@@ -157,7 +158,6 @@
       <input type="text" name="property" />
       <input type="text" name="garland" />
       <input type="text" name="install" />
-      <input type="file" name="door-photo" />
       <input type="text" name="takedown" />
       <input type="text" name="wreath" />
       <textarea name="notes"></textarea>
