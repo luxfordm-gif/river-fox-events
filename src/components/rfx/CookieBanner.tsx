@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { startPostHog } from "@/lib/posthog";
 
 const STORAGE_KEY = "rfx-consent";
 
@@ -40,6 +41,7 @@ const CookieBanner = () => {
 
   const accept = () => {
     setConsent("granted");
+    void startPostHog();
     setVisible(false);
   };
   const decline = () => {
