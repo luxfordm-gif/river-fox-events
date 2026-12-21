@@ -30,7 +30,7 @@ export const CHILDRENS_TILES: ServiceCardItem[] = [
 ];
 
 export const MILESTONE_TILES: ServiceCardItem[] = [
-  tile("40th birthdays", "river-fox-events-40th-birthday-rose-gold-marquee-sunlit.webp"),
+  tile("40th birthdays", "services/milestones/40th-birthday-champagne-gold-garland-restaurant.webp"),
   tile("50th birthdays", "services/milestones/50th-birthday-pink-light-up-numbers-teal-garland.webp"),
   tile("Gender reveals", "river-fox-events-baby-stubbs-gender-reveal-arch-side-angle.webp"),
   tile("Baby showers", "services/milestones/baby-in-bloom-barn-twin-arches-dusty-blue.webp"),
@@ -38,9 +38,9 @@ export const MILESTONE_TILES: ServiceCardItem[] = [
   tile("Christenings", "journal/dylan-christening-first-birthday/dylan-christening-arched-welcome-panel-balloon-garland.webp"),
   tile("Light-up numbers", "services/milestones/70th-birthday-sage-gold-light-up-numbers.webp"),
   tile("Sequin walls", "services/milestones/50th-birthday-gold-sequin-wall-navy-garland.webp"),
-  tile("Balloon garlands", "services/milestones/40th-birthday-champagne-gold-garland-restaurant.webp"),
+  tile("Balloon garlands", "services/milestones/blush-rose-hoop-garland-living-room.webp"),
   tile("Garden parties", "journal/garden-milestone-styling-surrey/garden-milestone-banquet-table-oxted.webp"),
-  tile("Balloon hoops", "services/milestones/blush-rose-hoop-garland-living-room.webp"),
+  tile("Balloon hoops", "services/milestones/heart-hoop-red-blush-balloons-heart-foils.webp"),
   tile("Naming ceremonies", "river-fox-events-naming-ceremony-harvey-arch-side-angle.webp"),
 ];
 
