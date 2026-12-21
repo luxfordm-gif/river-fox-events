@@ -300,8 +300,6 @@
     --tag-pad: 6px 10px;
     /* Occasion photo shape · the tall photo beside the Milestones occasion tabs (Matt, 2026-12-21) */
     --occasion-photo-ratio: 4 / 5;
-    /* Occasion line · the accent stub under the open occasion */
-    --occasion-line: 4rem;
     --reveal-y: 100px;                 /* Reveal padding · above and below a run of photo reveals (70 on laptops, 768-1366) */
     --reveal-join: 30px;               /* Reveal join · between two photo reveals in a row, above and below (24 laptops, 40 phones; town pages 24 on phones) */
     --reveal-intro-join: 56px;         /* Reveal intro join · on phones, between a text-only reveal and the photo reveal after it */
@@ -1064,19 +1062,16 @@
   .occasion-photo { position: relative; overflow: hidden; border-radius: var(--radius-large); aspect-ratio: var(--occasion-photo-ratio); width: 100%; height: 100%; min-height: 0; }
   .occasion-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--motion-base) var(--ease-soft); }
   .occasion-photo img.is-on { opacity: 1; }
-  .occasion-list { display: flex; flex-direction: column; justify-content: center; }
-  /* Flat rows split by hairlines, no card: the open one is dark with its words under it, the rest are dimmed. */
-  .occasion-tab { padding: var(--gap-heading-text) 0; border-bottom: 1px solid hsl(var(--divider)); position: relative; }
-  .occasion-tab:first-child { border-top: 1px solid hsl(var(--divider)); }
-  .occasion-tab::after {
-    content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: hsl(var(--accent));
-    transition: width var(--motion-base) var(--ease-soft);
+  .occasion-list { display: flex; flex-direction: column; justify-content: center; gap: var(--gap-actions); }
+  .occasion-tab {
+    padding: var(--tile-card-pad); border-radius: var(--radius-large); border: 1px solid transparent;
+    transition: background var(--motion-quick) var(--ease-soft), box-shadow var(--motion-base) var(--ease-soft);
   }
-  .occasion-tab[data-active="true"]::after { width: var(--occasion-line); }
-  .occasion-tab__btn { display: block; width: 100%; text-align: left; cursor: pointer; color: hsl(var(--text-dimmed)); transition: color var(--motion-quick) var(--ease-soft); }
-  .occasion-tab[data-active="true"] .occasion-tab__btn, .occasion-tab__btn:hover { color: hsl(var(--text-primary)); }
+  .occasion-tab[data-active="true"] { background: hsl(var(--tile-card-fill)); border-color: hsl(var(--hair)); box-shadow: var(--shadow-rest); }
+  .occasion-tab[data-active="false"]:hover { background: hsl(var(--background) / 0.6); }
   .occasion-tab .occasion-body { display: none; }
   .occasion-tab[data-active="true"] .occasion-body { display: block; }
+  .occasion-tab__btn { display: block; width: 100%; text-align: left; cursor: pointer; }
 
   .exp-card .exp-title { transition: color var(--motion-quick) ease; }
   .exp-card:hover .exp-title { color: hsl(var(--accent)); }
