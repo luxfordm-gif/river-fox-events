@@ -24,13 +24,10 @@ const townFromSlug = (slug: string) =>
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join(" ");
 
-// Matt, 2026-11-18: these three towns use "Party Planner [Town] | Kids' Party
-// Styling | River Fox Events" instead of the usual town pattern.
-const CUSTOM_TOWN_TITLES: Record<string, string> = {
-  "/party-styling-cobham": "Party Planner Cobham | Kids’ Party Styling | River Fox Events",
-  "/party-styling-oxted": "Party Planner Oxted | Kids’ Party Styling | River Fox Events",
-  "/party-styling-reigate": "Party Planner Reigate | Kids’ Party Styling | River Fox Events",
-};
+// Towns allowed a title outside the usual pattern. Empty since 2026-12-21: the
+// 18 Nov "Party Planner" test on Cobham, Oxted and Reigate was reverted (no clear
+// gain; "planner" clashes with the brand rule). Add a town here to run a test.
+const CUSTOM_TOWN_TITLES: Record<string, string> = {};
 
 describe("page titles", () => {
   it("every town page reads 'Party Styling in [Town] | River Fox Events'", () => {
