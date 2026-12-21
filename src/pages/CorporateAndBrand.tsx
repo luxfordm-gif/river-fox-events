@@ -244,7 +244,12 @@ const CorporateAndBrand = () => {
         >
           <p>
             Most of my corporate work is product launches, shop and restaurant
-            openings, office Christmas parties and award nights.
+            openings, office Christmas parties and award nights. For shops
+            and offices at Christmas, see{" "}
+            <a href="/journal/christmas-balloon-decorations-surrey/" className="text-link">
+              Christmas balloons for offices, shops and venues
+            </a>
+            .
           </p>
           <p>
             I install before your guests arrive and come back to clear

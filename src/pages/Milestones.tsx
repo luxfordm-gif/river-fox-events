@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import InspirationStrip from "@/components/rfx/InspirationStrip";
 import { INSPIRATION_MILESTONES } from "@/data/inspiration";
 import ServicesCards from "@/components/rfx/ServicesCards";
+import OccasionBlocks from "@/components/rfx/OccasionBlocks";
 import Testimonials from "@/components/rfx/Testimonials";
 import { MILESTONE_REVIEWS } from "@/data/reviewOrder";
 import { MILESTONE_TILES, withoutTilePhotos } from "@/data/serviceTiles";
@@ -57,6 +58,80 @@ const FAQS = [
   {
     q: "Do you style events outside Surrey?",
     a: "Surrey is home, but I regularly travel into London and the surrounding Home Counties. Tell me where the celebration is when you enquire and I'll confirm.",
+  },
+];
+
+/* One block per occasion people search for (keyword volumes, 21 Dec 2026).
+   Only what Laura actually supplies; every claim matches photos on the site. */
+const OCCASIONS = [
+  {
+    title: "30th, 40th, 50th and 60th birthday decorations",
+    body: (
+      <>
+        A big birthday usually needs one clear centrepiece. For many of my
+        clients that's a pair of light-up numbers, with a balloon garland in
+        their colours and a backdrop behind for the photographs. I come to
+        your home, garden or venue, set up before guests arrive and clear
+        away afterwards. Here's{" "}
+        <a href="/journal/50th-birthday-decorations-surrey/" className="text-link">
+          how I style a 50th
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    title: "18th and 21st birthday decorations",
+    body: (
+      <>
+        The photographs matter at an 18th or 21st, so I style a backdrop that
+        works on camera: a{" "}
+        <a href="/balloon-installations/" className="text-link">
+          balloon wall
+        </a>{" "}
+        or garland with light-up numbers in front, in the colours the
+        birthday girl or boy has chosen.
+      </>
+    ),
+  },
+  {
+    title: "Baby shower decorations, including gender reveals",
+    body: (
+      <>
+        A baby shower is usually styled around a soft palette and one moment
+        for the photographs: a welcome sign on an easel, a balloon arch or a
+        He or She reveal arch. I design it around your colours, can supply a
+        stand for your cake, and take everything away afterwards. See the{" "}
+        <a href="/journal/baby-shower-themes-2026/" className="text-link">
+          baby shower themes
+        </a>{" "}
+        I'm seeing this year.
+      </>
+    ),
+  },
+  {
+    title: "Christening and naming ceremony decorations",
+    body: (
+      <>
+        I keep these gentle: a welcome panel, soft balloon garlands and a
+        draped plinth in whichever palette suits the family. I've styled a{" "}
+        <a href="/journal/dylan-christening-first-birthday/" className="text-link">
+          christening on a hall stage
+        </a>{" "}
+        and a naming ceremony on a garden lawn.
+      </>
+    ),
+  },
+  {
+    title: "Anniversary and retirement decorations",
+    body: (
+      <>
+        These often call for something warmer and more personal than a
+        standard party set-up. Tell me about the person, what they love and
+        where it's happening, and I'll design the numbers, colours and
+        backdrop around that.
+      </>
+    ),
   },
 ];
 
@@ -166,6 +241,18 @@ const Milestones = () => {
             design the numbers, colours and backdrop around that.
           </p>
         </CPReveal>
+
+        <OccasionBlocks
+          sectionId="ms-occasion-list"
+          headingId="ms-occasion-heading"
+          heading={
+            <>
+              Birthday and family{" "}
+              <em className="t-accent">occasions.</em>
+            </>
+          }
+          blocks={OCCASIONS}
+        />
 
         {/* "What we do": photo tiles like the balloon page's, linking on
             only where a sub-service page or article exists. Sits under the last
