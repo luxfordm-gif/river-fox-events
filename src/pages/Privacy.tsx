@@ -7,7 +7,7 @@ import { useFadeUp, useNavScroll } from "@/hooks/useRiverFox";
 import { findRoute } from "@/seo/routes";
 import { applyMeta } from "@/seo/headTags";
 
-const LAST_UPDATED = "12 June 2026";
+const LAST_UPDATED = "21 December 2026";
 
 const Privacy = () => {
   useFadeUp();
@@ -62,19 +62,27 @@ const Privacy = () => {
 
           <h2>Cookies</h2>
           <p>
-            This site uses cookies from two Google services. Google Analytics 4
-            (measurement ID <code>G-L2YVNSW0ZQ</code>) tells us how many people
-            visit, which pages they read and roughly where in the UK they are -
-            nothing that identifies an individual. Google Ads (conversion ID{" "}
-            <code>AW-18210626936</code>) lets us measure which of our adverts
-            lead to an enquiry, so we spend our advertising budget well.
+            This site uses cookies and similar storage from three services.
+            Google Analytics 4 (measurement ID <code>G-L2YVNSW0ZQ</code>) tells
+            us how many people visit, which pages they read and roughly where
+            in the UK they are - nothing that identifies an individual. Google
+            Ads (conversion ID <code>AW-18210626936</code>) lets us measure
+            which of our adverts lead to an enquiry, so we spend our
+            advertising budget well.
           </p>
           <p>
-            These cookies only load if you click <em>Agree</em> on the cookie
+            PostHog (hosted in the EU) records how visitors use the site: the
+            pages they view, what they tap and a replay of the visit, so we
+            can see where people get stuck. Anything you type or choose in a
+            form is hidden and never recorded. We use this only to improve
+            the site and never share it.
+          </p>
+          <p>
+            These only load if you click <em>Agree</em> on the cookie
             banner. If you click <em>No thanks</em>, or ignore the banner, no
-            analytics or advertising cookie is set. You can change your mind at
-            any time by clearing this site's cookies in your browser - the
-            banner will reappear on your next visit.
+            analytics, recording or advertising cookie is set. You can change
+            your mind at any time by clearing this site's data in your
+            browser - the banner will reappear on your next visit.
           </p>
 
           <h2>Form submissions</h2>

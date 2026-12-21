@@ -60,6 +60,8 @@
  * the banner. In development each event is logged to the console.
  */
 
+import { captureEvent } from "./posthog";
+
 /** Same key the cookie banner and index.html use for the visitor's choice. */
 export const CONSENT_KEY = "rfx-consent";
 
@@ -105,6 +107,8 @@ export function trackEvent(name: string, params: Params = {}): boolean {
   }
   if (!send) return false;
   window.gtag!("event", name, clean);
+  // The same event goes to PostHog (only if it is running: see posthog.ts).
+  captureEvent(name, clean);
   return true;
 }
 
