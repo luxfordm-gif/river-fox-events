@@ -47,7 +47,7 @@ const OccasionBlocks = ({ sectionId, headingId = "occasions-heading", heading, b
     <section id={sectionId} className="rfx-section white" aria-labelledby={headingId}>
       <div className="container-rfx">
         <div className="heading-to-content">
-          <SectionHeading id={headingId}>{heading}</SectionHeading>
+          <SectionHeading id={headingId} align="left">{heading}</SectionHeading>
         </div>
         <div className="occasion-tabs">
           <div className="occasion-stage">
@@ -72,7 +72,7 @@ const OccasionBlocks = ({ sectionId, headingId = "occasions-heading", heading, b
           <div className="occasion-list">
             {blocks.map((b, i) => (
               <div key={b.id} id={b.id} className="occasion-tab" data-active={i === active ? "true" : "false"}>
-                <h3 className="t-h5 text-ink">
+                <h3 className="t-h5">
                   <button type="button" aria-expanded={i === active} aria-controls={`${b.id}-body`} onClick={() => setActive(i)} className="occasion-tab__btn">
                     {b.title}
                   </button>
