@@ -6,7 +6,6 @@ import OccasionBlocks from "@/components/rfx/OccasionBlocks";
 import Testimonials from "@/components/rfx/Testimonials";
 import { MILESTONE_REVIEWS } from "@/data/reviewOrder";
 import { MILESTONE_TILES, withoutTilePhotos } from "@/data/serviceTiles";
-import { galleryPhoto } from "@/data/gallery";
 import Nav from "@/components/rfx/Nav";
 import Footer from "@/components/rfx/Footer";
 import Process from "@/components/rfx/Process";
@@ -66,9 +65,7 @@ const FAQS = [
    Only what Laura actually supplies; every claim matches photos on the site. */
 const OCCASIONS = [
   {
-    id: "thirty-to-sixty",
     title: "30th, 40th, 50th and 60th birthday decorations",
-    photo: galleryPhoto("river-fox-events-40th-birthday-rose-gold-marquee-sunlit.webp"),
     body: (
       <>
         A big birthday usually needs one clear centrepiece. For many of my
@@ -84,9 +81,7 @@ const OCCASIONS = [
     ),
   },
   {
-    id: "eighteenth-and-twenty-first",
     title: "18th and 21st birthday decorations",
-    photo: galleryPhoto("services/milestones/21st-pastel-balloon-wall-light-up-numbers.webp"),
     body: (
       <>
         The photographs matter at an 18th or 21st, so I style a backdrop that
@@ -100,9 +95,7 @@ const OCCASIONS = [
     ),
   },
   {
-    id: "baby-showers",
     title: "Baby shower decorations, including gender reveals",
-    photo: galleryPhoto("river-fox-events-baby-stubbs-gender-reveal-he-or-she-arch.webp"),
     body: (
       <>
         A baby shower is usually styled around a soft palette and one moment
@@ -117,9 +110,7 @@ const OCCASIONS = [
     ),
   },
   {
-    id: "christenings",
     title: "Christening and naming ceremony decorations",
-    photo: galleryPhoto("christening-blessing-styling-surrey.webp"),
     body: (
       <>
         I keep these gentle: a welcome panel, soft balloon garlands and a
@@ -132,9 +123,7 @@ const OCCASIONS = [
     ),
   },
   {
-    id: "anniversaries",
     title: "Anniversary and retirement decorations",
-    photo: galleryPhoto("river-fox-events-theatre-125-anniversary-marquee-wide.webp"),
     body: (
       <>
         These often call for something warmer and more personal than a
@@ -286,7 +275,7 @@ const Milestones = () => {
 
         <Testimonials reviews={MILESTONE_REVIEWS} noDivider />
 
-        <InspirationStrip id="ms-inspiration" lead="Celebrations I've" accent="already styled." images={withoutTilePhotos(INSPIRATION_MILESTONES, [...MILESTONE_TILES, ...OCCASIONS.map((o) => ({ ...o.photo, title: o.title }))])} />
+        <InspirationStrip id="ms-inspiration" lead="Celebrations I've" accent="already styled." images={withoutTilePhotos(INSPIRATION_MILESTONES, MILESTONE_TILES)} />
 
         <CPPricing
           heading={
