@@ -178,9 +178,9 @@ export const ROUTES: RouteSEO[] = [
   },
   {
     path: "/childrens-parties",
-    title: "Children's Party Styling in Surrey | River Fox Events",
+    title: "Children's Party Decorations in Surrey | River Fox Events",
     description:
-      "Kids party decorations across Surrey, from balloon arches to themed backdrops and character props, set up before guests arrive and cleared away afterwards.",
+      "Children's party decorations across Surrey, from balloon arches to themed backdrops and character props, set up before guests arrive and cleared afterwards.",
     breadcrumbName: "Children's parties",
     breadcrumbParent: "/services",
     ogImage: "/og/childrens-parties-surrey.webp",
@@ -194,9 +194,9 @@ export const ROUTES: RouteSEO[] = [
   },
   {
     path: "/milestone-celebrations",
-    title: "Milestone Celebration Styling in Surrey | River Fox Events",
+    title: "Milestone Birthday Decorations in Surrey | River Fox Events",
     description:
-      "Milestone birthday decorations in Surrey, from light-up numbers and balloon walls for 40ths and 50ths to christening and baby shower backdrops, from £300.",
+      "Milestone birthday decorations in Surrey: light-up numbers and balloon walls for 18ths to 50ths, plus christening and baby shower backdrops, from £300.",
     breadcrumbName: "Milestone celebrations",
     breadcrumbParent: "/services",
     service: {
@@ -224,11 +224,11 @@ export const ROUTES: RouteSEO[] = [
   },
   {
     path: "/balloon-installations",
-    title: "Balloon Arches & Installations in Surrey | River Fox Events",
+    title: "Balloon Decorations & Arches in Surrey | River Fox Events",
     // "Balloon decorations for parties" (170/mo UK) and "...for weddings" (260/mo)
     // lead the description: SEO Vendor Better Keywords AI, 2026-11-09.
     description:
-      "Balloon decorations for parties, weddings and business launches across Surrey: organic arches, garlands, balloon walls and number stacks, installed by Laura.",
+      "Balloon decorations for parties and events across Surrey: organic arches, garlands, balloon walls and number stacks, built on site by Laura and cleared after.",
     breadcrumbName: "Balloon decorations",
     breadcrumbParent: "/services",
     service: {
@@ -288,9 +288,9 @@ export const ROUTES: RouteSEO[] = [
   {
     path: "/party-styling-oxted",
     ogImage: "/og/og-fairy-kayla.webp",
-    title: "Party Planner Oxted | Kids’ Party Styling | River Fox Events",
+    title: "Party Styling in Oxted | River Fox Events",
     description:
-      "Party planner in Oxted, Limpsfield and Hurst Green. Balloon arches, painted name boards and themed props, installed and collected by Laura.",
+      "Party styling in Oxted, Limpsfield and Hurst Green. Balloon arches, painted name boards and themed props, installed and collected by Laura on the day.",
     breadcrumbName: "Oxted",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -304,9 +304,9 @@ export const ROUTES: RouteSEO[] = [
   {
     path: "/party-styling-cobham",
     ogImage: "/og/og-wonka-chocolate-arch.webp",
-    title: "Party Planner Cobham | Kids’ Party Styling | River Fox Events",
+    title: "Party Styling in Cobham | River Fox Events",
     description:
-      "Party planner in Cobham and Stoke d’Abernon. Balloon arches, garlands and photo backdrops, designed by Laura, set up on the morning and taken down after.",
+      "Party styling in Cobham and Stoke d’Abernon. Balloon arches, garlands and photo backdrops, designed by Laura, set up on the morning and taken down after.",
     breadcrumbName: "Cobham",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -352,9 +352,9 @@ export const ROUTES: RouteSEO[] = [
   {
     path: "/party-styling-reigate",
     ogImage: "/og/og-naming-harvey-daisy.webp",
-    title: "Party Planner Reigate | Kids’ Party Styling | River Fox Events",
+    title: "Party Styling in Reigate | River Fox Events",
     description:
-      "Party planner in Reigate, fifteen minutes from the studio. Children’s party styling from first birthdays to big themed celebrations, designed by Laura.",
+      "Party styling in Reigate, fifteen minutes from the studio. Children’s parties from first birthdays to big themed celebrations, designed and installed by Laura.",
     breadcrumbName: "Reigate",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -418,7 +418,7 @@ export const ROUTES: RouteSEO[] = [
     ogImage: "/og/og-dinosaur-ayaan.webp",
     title: "Party Styling in Dorking | River Fox Events",
     description:
-      "Children's parties beneath the Surrey Hills - first birthdays to big themed celebrations in Dorking, individually designed by Laura.",
+      "Children's parties beneath the Surrey Hills - first birthdays to big themed celebrations in Dorking, individually designed by Laura and installed on the day.",
     breadcrumbName: "Dorking",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -531,7 +531,7 @@ export const ROUTES: RouteSEO[] = [
     ogImage: "/og/og-wonka-chocolate-arch.webp",
     title: "Party Styling in Horsham | River Fox Events",
     description:
-      "Big themed birthdays and first-birthday styling in Horsham - children's parties individually designed and installed by Laura.",
+      "Big themed birthdays and first-birthday styling in Horsham - children's parties individually designed and installed by Laura, then cleared away afterwards.",
     breadcrumbName: "Horsham",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -555,7 +555,7 @@ export const ROUTES: RouteSEO[] = [
     ogImage: "/og/og-wonka-chocolate-arch.webp",
     title: "Party Styling in Haywards Heath | River Fox Events",
     description:
-      "Kids' birthday styling across Haywards Heath, Lindfield and Cuckfield - first birthdays to themed parties, individually designed by Laura.",
+      "Kids' birthday styling across Haywards Heath, Lindfield and Cuckfield - first birthdays to themed parties, individually designed and installed by Laura.",
     breadcrumbName: "Haywards Heath",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -579,7 +579,7 @@ export const ROUTES: RouteSEO[] = [
     ogImage: "/og/og-fairy-kayla.webp",
     title: "Party Styling in Tunbridge Wells | River Fox Events",
     description:
-      "Kent children's parties in Tunbridge Wells - first birthdays to big themed celebrations, individually designed and installed by Laura.",
+      "Kent children's parties in Tunbridge Wells - first birthdays to big themed celebrations, individually designed by Laura and installed before guests arrive.",
     breadcrumbName: "Tunbridge Wells",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -603,7 +603,7 @@ export const ROUTES: RouteSEO[] = [
     ogImage: "/og/og-jungle-elephant.webp",
     title: "Party Styling in Sevenoaks | River Fox Events",
     description:
-      "West Kent children's parties in Sevenoaks - first birthdays to big themed celebrations, individually designed and installed by Laura.",
+      "West Kent children's parties in Sevenoaks - first birthdays to big themed celebrations, individually designed by Laura with balloon arches and backdrops.",
     breadcrumbName: "Sevenoaks",
     breadcrumbParent: "/areas-we-cover",
     service: {
@@ -651,7 +651,7 @@ export const ROUTES: RouteSEO[] = [
     ogImage: "/og/og-baby-shower-bloom.webp",
     title: "Party Styling in Lewes | River Fox Events",
     description:
-      "Themed first birthdays and children's parties in Lewes and the East Sussex villages, individually designed and installed by Laura.",
+      "Themed first birthdays and children's parties in Lewes and the East Sussex villages, individually designed by Laura, installed and cleared away on the day.",
     breadcrumbName: "Lewes",
     breadcrumbParent: "/areas-we-cover",
     service: {
