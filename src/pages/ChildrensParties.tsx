@@ -110,7 +110,12 @@ const ChildrensParties = () => {
           </p>
           <p>
             I set it up at your home, garden or venue before anyone arrives,
-            and clear it all away once the last guest has gone.
+            and clear it all away once the last guest has gone. Hosting at
+            home? Here are some{" "}
+            <a href="/journal/balloon-backdrop-ideas-home-parties/" className="text-link">
+              balloon backdrop ideas for parties at home
+            </a>
+            .
           </p>
         </CPReveal>
 
@@ -137,8 +142,11 @@ const ChildrensParties = () => {
             room.
           </p>
           <p>
-            Savanna's Willy Wonka party had a chocolate-bar plinth and a gold
-            ticket with her name on it.
+            Savanna's{" "}
+            <a href="/journal/willy-wonka-fifth-birthday-savanna/" className="text-link">
+              Willy Wonka party
+            </a>{" "}
+            had a chocolate-bar plinth and a gold ticket with her name on it.
           </p>
         </CPReveal>
 

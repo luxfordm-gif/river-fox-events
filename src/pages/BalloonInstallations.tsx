@@ -187,6 +187,11 @@ const BalloonInstallations = () => {
           <p>
             Balloon arches are where I started, and plenty of people still
             come to me just for balloon arch hire or a few balloon garlands.
+            Not sure which suits your room? Here's{" "}
+            <a href="/journal/balloon-arch-garland-or-wall/" className="text-link">
+              how to choose between an arch, a garland and a wall
+            </a>
+            .
           </p>
         </CPReveal>
 
@@ -262,7 +267,18 @@ const BalloonInstallations = () => {
               <em className="t-accent">cost?</em>
             </>
           }
-          intro="Each design is quoted to its size, colours and venue, so a single garland costs much less than a full balloon wall. If you'd like the backdrop, props and name board as well, full party styling starts from £300."
+          intro={
+            <>
+              Each design is quoted to its size, colours and venue, so a single
+              garland costs much less than a full balloon wall. If you'd like
+              the backdrop, props and name board as well, full party styling
+              starts from £300. Comparing decorators? These are{" "}
+              <a href="/journal/questions-to-ask-a-balloon-decorator/" className="text-link">
+                the questions worth asking before you book
+              </a>
+              .
+            </>
+          }
           ctaLabel="Enquire now"
           footnote=""
         />

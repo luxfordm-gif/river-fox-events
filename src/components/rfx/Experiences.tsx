@@ -274,9 +274,13 @@ const Experiences = ({
               {title}
             </SectionHeading>
             {intro && <SectionIntro>{intro}</SectionIntro>}
-            <div className="text-to-content">
+            <div className="text-to-content flex flex-wrap items-center justify-center actions">
               <a href="/our-work/" className="btn-ghost-rf">
                 See our work <span className="t-icon">→</span>
+              </a>
+              {/* A fixed label on every town page, so it never repeats a sentence between towns. */}
+              <a href="/balloon-installations/" className="btn-ghost-rf">
+                Balloon decorations <span className="t-icon">→</span>
               </a>
             </div>
           </div>
